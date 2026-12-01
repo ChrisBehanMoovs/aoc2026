@@ -16,12 +16,8 @@ def top_n_counts(nums: list[int], n: int, largest=True):
     counts = defaultdict(int)
     for n_ in nums:
         counts[n_] += 1
-    sorted_by_val = dict(
-        sorted(
-            counts.items(), key=lambda id_and_count: id_and_count[1], reverse=largest
-        )
-    )
-    top_n = list(sorted_by_val.keys())[:n]
+    sorted_by_val = sorted(counts, key=lambda num: counts[num], reverse=largest)
+    top_n = sorted_by_val[:n]
     result = 1
     for num in top_n:
         result *= num
