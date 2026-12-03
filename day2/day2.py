@@ -6,6 +6,7 @@ def main():
         program = fp.readline().strip()
     part1(program=program)
     part2(program=program)
+    harry_style(program=program)
 
 
 def distance(from_: str, to: str):
@@ -44,6 +45,12 @@ def part2(program: str):
         + "o" * waypoint_counts["o"]
     )
     program_distance("r", rearranged_program)
+
+
+def harry_style(program: str):
+    unique_chars = Counter(program)
+    ans = (6 * len(program)) - (len(unique_chars))
+    print(ans)
 
 
 if __name__ == "__main__":
