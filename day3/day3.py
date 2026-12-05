@@ -1,6 +1,6 @@
 def main():
     grid = []
-    with open("day3/sample.txt") as fp:
+    with open("day3/input.txt") as fp:
         content = fp.read()
         lines = content.split("\n")
     for l in lines:
@@ -52,10 +52,16 @@ def part1(grid: list[list[str]]):
 def find_edge_candidates(grid: list[list[str]], anchor_row: int, anchor_col: int):
     candidates = []
     for row in range(anchor_row, len(grid)):
-        for col in range(anchor_col, len(grid[0])):
-            if (row > anchor_row or col > anchor_col) and grid[row][col] == "#":
+        for col in range(anchor_col + 1, len(grid[0])):
+            if grid[row][col] == "#":
                 candidates.append((row, col))
     return candidates
+
+
+def is_corner(grid: list[list[str]], r, c):
+    if 0 <= r < len(grid) and 0 <= c < len(grid[0]) and grid[r][c] == "#":
+        return True
+    return False
 
 
 def is_valid_rotated_square(
@@ -65,7 +71,13 @@ def is_valid_rotated_square(
     candidate_row: int,
     candidate_col: int,
 ):
-    pass
+    delta_row, delta_col = (candidate_row - anchor_row), (candidate_col - anchor_col)
+    potential_left = (anchor_row + delta_col), (anchor_col + (-delta_row))
+    potential_bot = (candidate_row + delta_col), (candidate_col + (-delta_row))
+    if is_corner(grid, potential_left[0], potential_left[1]) and is_corner(
+        grid, potential_bot[0], potential_bot[1]
+    ):
+        return True
 
 
 def part2(grid: list[list[str]]):
@@ -75,12 +87,13 @@ def part2(grid: list[list[str]]):
             if grid[row][col] == "#":
                 # find edge candidates
                 candiates = find_edge_candidates(grid, row, col)
-                print(candiates)
-                # for each edge candidate, check  if it forms a valid square
-                # increment counts for each valid square from edge candidate
-                pass
-            pass
-    pass
+                for c in candiates:
+                    # for each edge candidate, check  if it forms a valid square
+                    # increment counts for each valid square from edge candidate
+                    if is_valid_rotated_square(grid, row, col, c[0], c[1]):
+                        squares += 1
+
+    print(squares)
 
 
 if __name__ == "__main__":
